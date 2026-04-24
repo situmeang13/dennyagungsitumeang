@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Denny Agung Situmeang S.Kom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        html {
+            scroll-padding-top: 64px;
+        }
+        .section-padding {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        .profile-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .cv-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 0.25rem;
+            margin-bottom: 1rem;
+        }
+        .cv-experience-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+        .cv-experience-subtitle {
+            font-style: italic;
+            margin-top: 0.25rem;
+            font-size: 1rem;
+        }
+        .cv-activity-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .cv-contact-divider {
+            border-left: 1px solid #000;
+        }
+        /* ========================= */
+    /* TAMBAHAN UNTUK PDF */
+    /* ========================= */
+
+   .page-break {
+    page-break-before: always;
+    padding-top: 60px; /* atur jarak dari atas halaman */
+}
+
+@media print {
+    .page-break {
+        page-break-before: always;
+        padding-top: 60px;
+    }
+}
+
+.cv-content {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 20mm;
+    background: white !important;
+    color: black !important;
+}
+
+.cv-content h2 {
+    page-break-after: avoid;
+}
+
+.cv-content div {
+    page-break-inside: avoid;
+}
+    </style>
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Navigasi -->
+    <nav class="fixed top-0 left-0 right-0 bg-white shadow-lg p-4 z-50">
+        <div class="container mx-auto flex justify-between items-center px-4">
+            <a href="#" class="text-2xl font-bold text-indigo-700 rounded-lg p-2 hover:bg-indigo-50 transition-colors">Portofolio Saya</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Beranda</a>
+                <a href="#skills" class="text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Keterampilan</a>
+                <a href="#projects" class="text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Proyek</a>
+                <a href="#experience" class="text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Pengalaman</a>
+                <a href="#certificates" class="text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Sertifikat</a>
+                <a href="#activities" class="text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Aktivitas</a>
+                <a href="#cv" class="text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">CV</a>
+                <a href="#contact" class="text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Kontak</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pt-2 pb-4 space-y-2 mt-2 border-t border-gray-200">
+            <a href="#home" class="block text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Beranda</a>
+            <a href="#skills" class="block text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Keterampilan</a>
+            <a href="#projects" class="block text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Proyek</a>
+            <a href="#experience" class="block text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Pengalaman</a>
+            <a href="#certificates" class="block text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Sertifikat</a>
+            <a href="#activities" class="block text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Aktivitas</a>
+            <a href="#cv" class="block text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">CV</a>
+            <a href="#contact" class="block text-gray-700 hover:text-indigo-700 font-medium rounded-lg px-3 py-2 transition-colors">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- Section Profil Gabungan (Home + About) -->
+    <section id="home" class="relative profile-gradient min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Ornamen Background -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-80 h-80 bg-indigo-400 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Sisi Kiri: Informasi Profil & Tentang Saya -->
+                <div class="w-full md:w-3/5 text-white order-2 md:order-1">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight">
+                        Halo, Saya <br>
+                        <span class="text-indigo-200">Denny Agung Situmeang S.Kom</span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl font-light mb-6">
+                        Lulusan Sistem Informasi dengan fokus pada pengembangan solusi teknologi inovatif dan efisien.
+                    </p>
+                    
+                    <div class="space-y-6 text-lg font-light leading-relaxed text-indigo-50">
+                        <p>
+                            Saya adalah seorang Spesialis Sistem Informasi yang percaya bahwa teknologi adalah kunci untuk memecahkan tantangan bisnis.
+                            Latar belakang akademis dan pengalaman proyek saya telah membekali saya dengan keahlian dalam merancang, mengembangkan,
+                            dan mengimplementasikan solusi yang tidak hanya fungsional, tetapi juga memberikan nilai tambah bagi pengguna.
+                        </p>
+                        
+                    </div>
+
+                    <!-- Tombol Aksi -->
+                    <div class="mt-10 flex flex-wrap gap-4 justify-center md:justify-start">
+                        <a href="#projects" class="px-8 py-4 bg-white text-indigo-700 font-bold rounded-lg shadow-lg hover:bg-indigo-100 transition duration-300 transform hover:scale-105 flex items-center gap-2">
+                            <i class="fas fa-laptop-code"></i> Lihat Proyek Saya
+                        </a>
+                        <a href="#cv" class="px-8 py-4 glass-card text-white font-semibold rounded-lg hover:bg-white/20 transition duration-300 flex items-center gap-2 border border-white/30">
+                            <i class="fas fa-file-alt"></i> Lihat CV Lengkap
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Foto Profil (Persegi) -->
+                <div class="w-full md:w-2/5 flex justify-center order-1 md:order-2">
+                    <div class="relative">
+                        <!-- Dekorasi Belakang Foto -->
+                        <div class="absolute -inset-4 border-2 border-white/20 rounded-2xl rotate-3"></div>
+                        
+                        <!-- Foto Utama (Persegi) -->
+                        <div class="relative bg-white p-2 rounded-2xl shadow-2xl">
+                            <img src="assets/foto profil.jpg" 
+                                 alt="Denny Agung Situmeang S.Kom" 
+                                 onerror="this.src='https://via.placeholder.com/400x500?text=Denny+Agung'"
+                                 class="rounded-xl w-full max-w-[350px] aspect-[4/5] object-cover">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Wave Divider Bawah -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-full h-[50px]" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C58.47,87.46,123.43,80.1,185.51,74.18,245.45,68.45,283.47,63.49,321.39,56.44Z" fill="#f3f4f6"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section id="skills" class="bg-gray-50 section-padding">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Keterampilan</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h3 class="text-2xl font-semibold text-indigo-700 mb-4">Bahasa Pemrograman</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>JavaScript</li>
+                        <li>SQL</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h3 class="text-2xl font-semibold text-indigo-700 mb-4">Manajemen Basis Data</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>MySQL</li>
+                        <li>SQL Server</li>
+                        <li>Database Design</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h3 class="text-2xl font-semibold text-indigo-700 mb-4">Pengembangan Web</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>HTML, CSS, JavaScript</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h3 class="text-2xl font-semibold text-indigo-700 mb-4">Analisis & Desain Sistem</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Software Requirements Specification</li>
+                        <li>Rapid Application Development</li>
+                        <li> Socialization, Externalization, Combination, Internalization. (SECI Model)</li>
+                        <li>Software Development Life Cycle (SDLC)</li>
+                        <li>Agile</li>
+                        <li>Knowledge Management System (KMS)</li>
+                        <li>Sain Data dan statistika terapan (MATLAB)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h3 class="text-2xl font-semibold text-indigo-700 mb-4">Alat & Teknologi</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Git & GitHub</li>
+                        <li>Visual Studio Code</li>
+                        <li>Microsoft Office Suite (Excel, Word, PowerPoint)</li>
+                        <li>MATLAB (Sain data dan statistika terapan)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h3 class="text-2xl font-semibold text-indigo-700 mb-4"> Soft skills</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Pemecahan Masalah</li>
+                        <li>Berpikir Kritis</li>
+                        <li>Komunikasi Efektif</li>
+                        <li>Kerja Tim</li>
+                        <li>Adaptabilitas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- PROYEK SECTION (FIXED FULL IMAGE) -->
+<section id="projects" class="bg-white section-padding">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Proyek Pilihan</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+            <!-- Proyek 1 -->
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                <div class="relative bg-gray-100 flex items-center justify-center p-4">
+                    <img src="assets/mac.png" 
+                         alt="MacSmart"
+                         class="w-full h-auto max-h-80 object-contain transition duration-500 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/400x300?text=MacSmart'">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-3">MacSmart</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Pengembangan sistem informasi untuk komunikasi digital orang tua dan lembaga yang berfokus pada perkembangan kualitas hidup anak autism.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Proyek 2 -->
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                <div class="relative bg-gray-100 flex items-center justify-center p-4">
+                    <img src="assets/plut.png" 
+                         alt="Inventori Plut"
+                         class="w-full h-auto max-h-80 object-contain transition duration-500 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/400x300?text=Inventori+PLUT'">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-3">Inventori Plut Batu</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Aplikasi manajemen inventori UMKM untuk mendeteksi barang mendekati kadaluarsa guna meminimalisir kerugian.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Proyek 3 -->
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                <div class="relative bg-gray-100 flex items-center justify-center p-4">
+                    <img src="assets/pjt.png" 
+                         alt="Profil Usaha PJT"
+                         class="w-full h-auto max-h-80 object-contain transition duration-500 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/400x300?text=Profil+Usaha'">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-3">Aplikasi Profil Usaha PJT</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Aplikasi berbasis web untuk menampilkan profil usaha PTJ Solusi Lengkap untuk Rumah dan Properti.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section id="experience" class="bg-gray-50 section-padding">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Pengalaman</h2>
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute hidden md:block w-1 bg-indigo-200 h-full left-1/2 transform -translate-x-1/2"></div>
+
+                <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                    <div class="order-1 md:w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-indigo-600 shadow-xl w-8 h-8 rounded-full">
+                        <h1 class="mx-auto font-semibold text-lg text-white">1</h1>
+                    </div>
+                    <div class="order-1 bg-white rounded-lg shadow-xl md:w-5/12 px-6 py-4 transition-transform duration-300 transform hover:scale-105">
+                        <h3 class="mb-3 font-bold text-gray-800 text-xl">Magang</h3>
+                        <p class="text-sm text-gray-600">GPdI Sejahtera Mojorejo Kajang Kota Batu | April 2025 - Juni 2025</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-3 space-y-1">
+                            <li>Membuat Aplikasi Surat menyurat groupware berbasis Web.</li>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">TK Kasih Ibu | Februari 2024 - Februari 2024</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li>Membuat aplikasi Knowledge Management System.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                    <div class="order-1 md:w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-indigo-600 shadow-xl w-8 h-8 rounded-full">
+                        <h1 class="mx-auto font-semibold text-lg text-white">2</h1>
+                    </div>
+                    <div class="order-1 bg-white rounded-lg shadow-xl md:w-5/12 px-6 py-4 transition-transform duration-300 transform hover:scale-105">
+                        <h3 class="mb-3 font-bold text-gray-800 text-xl">Pengalaman Kerja</h3>
+                        <p class="text-sm text-gray-600">Tutor Musik | April 2023 - Sekarang</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-3 space-y-1">
+                            <li>Mengajar Musik Piano, Gitar.</li>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">Driver Food | Januari 2024 - Sekarang</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li>Mengantarkan makanan pelanggan.</li>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">PT. Grafika | Januari 2022 - Juni 2022</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li>Operator mesin cetak.</li>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">CV. Eko | April 2018 - Juli 2018</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li>Operator mesin.</li>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">Villa Kapal | Januari 2022 - Februari 2022</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li>Penjaga Villa.</li>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">PJT Elektrik | Januari 2019 - Februari 2021</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li>Teknisi Listrik.</li>
+                        </ul>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">Malang Autism center |  Agustus 2025</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li> Membangun Aplikasi untuk komunikasi orang tua dan lembaga.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                    <div class="order-1 md:w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-indigo-600 shadow-xl w-8 h-8 rounded-full">
+                        <h1 class="mx-auto font-semibold text-lg text-white">3</h1>
+                    </div>
+                    <div class="order-1 bg-white rounded-lg shadow-xl md:w-5/12 px-6 py-4 transition-transform duration-300 transform hover:scale-105">
+                        <h3 class="mb-3 font-bold text-gray-800 text-xl">Volunteer - Bakti Sosial</h3>
+                        <p class="text-sm text-gray-600">Klinik Dokter Esthi Setyadi | Januari 2018 - Januari 2024</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-3 space-y-1">
+                            <li>Bagian Perlengkapan dan koordinator.</li>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">GPdI Sejahtera Mojorejo Kajang Kota Batu | Januari 2017 - Januari 2023</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li>Koordinator Perlengkapan dan acaran Light House untuk warga Desa Mojorejo.</li>
+                        </ul>
+                        <p class="text-sm text-gray-600 mt-4">PMI MALANG | Januari 2018 - Sekarang</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                            <li>Donor Darah.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<section id="certificates" class="bg-white py-16">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Sertifikat</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- 1 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/sertifika_EABP.jpg" alt="Sertifikat EABP" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat EABP</h3>
+                <p class="text-gray-700 mb-4">
+                    Sertifikat English for Academic and Business Purposes (EABP) Class.
+                </p>
+            </div>
+
+            <!-- 2 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/Sertifikat sosialisasi Magang.jpg" alt="Sertifikat Sosialisasi" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Sosialisasi</h3>
+                <p class="text-gray-700 mb-4">
+                    Sertifikat sosialisasi PKM, PKL-Magang, dan MBKM.
+                </p>
+            </div>
+
+            <!-- 3 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/toefel.jpeg" alt="Sertifikat toefel" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat toefel</h3>
+                <p class="text-gray-700 mb-4">
+                    Sertifikat toefel 557<br>
+                    Listening Comprehension : 53<br>
+                    Structure & Written Expression :53<br>
+                    Reading  Comprehension : 61<br>
+                    Level 1 Total Score : 557
+                </p>
+            </div>
+
+            <!-- 4 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/Bappenas.jpeg" alt="Sertifikat Bappenas" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Bappenas</h3>
+                <p class="text-gray-700 mb-4">
+                    Sertifikat Bappenas Skor Total 502,95
+                </p>
+            </div>
+
+            <!-- 5 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/sertifikat musik.jpg" alt="Sertifikat Musik" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Musik</h3>
+                <p class="text-gray-700 mb-4">
+                    Sertifikat Pelatihan Musik Worship Piano.
+                </p>
+            </div>
+
+            <!-- 6 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/sertifikat kelas jazz.jpg" alt="Sertifikat Kelas Jazz" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Kelas Jazz</h3>
+                <p class="text-gray-700 mb-4">
+                    Sertifikat Pelatihan Kelas Jazz.
+                </p>
+            </div>
+
+            <!-- 7 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/TOEFL.jpg" alt="Sertifikat TOEFL" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat TOEFL</h3>
+                <p class="text-gray-700 mb-4">
+                    English skill certificate.
+                </p>
+            </div>
+
+            <!-- 8 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/Project Management Associates.jpg" alt="Project Management Associate" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Project Management Associate</h3>
+                <p class="text-gray-700 mb-4">
+                    Logical Operations Certified Project Management Associate (PMA).
+                </p>
+            </div>
+
+            <!-- 9 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/sertifikasi office1.jpg" alt="Microsoft 365" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Microsoft 365 Education</h3>
+                <p class="text-gray-700 mb-4">
+                    PT Microsoft Indonesia Education Industry Manager.
+                </p>
+            </div>
+
+            <!-- 10 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/sertifikasi office2.jpg" alt="Microsoft 365" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Aktivitas Penilaian Microsoft 365</h3>
+                <p class="text-gray-700 mb-4">
+                    Deskripsi Penilaian Aktivitas Microsoft 365.
+                </p>
+            </div>
+
+            <!-- 11 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/Sertifikat UKM Cooking.jpg" alt="Cooking" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Cooking</h3>
+                <p class="text-gray-700 mb-4">
+                    UKM Cooking Universitas Ma Chung.
+                </p>
+            </div>
+
+            <!-- 12 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/sertifikat mandarin.jpg" alt="Mandarin" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Mandarin</h3>
+                <p class="text-gray-700 mb-4">
+                    Center of Language Education and Cooperation.
+                </p>
+            </div>
+
+            <!-- 13 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/MKU Agama.jpg" alt="MKU Agama" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat MKU Pendidikan Agama</h3>
+                <p class="text-gray-700 mb-4">
+                    Webinar MKU Pendidikan Agama.
+                </p>
+            </div>
+
+            <!-- 14 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/Cakap Literasi.jpg" alt="Literasi Digital" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Literasi Digital</h3>
+                <p class="text-gray-700 mb-4">
+                    Sertifikat cakap literasi digital.
+                </p>
+            </div>
+
+            <!-- 15 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/Sertifikat panitia sunat.jpg" alt="Panitia" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Kepanitiaan</h3>
+                <p class="text-gray-700 mb-4">
+                    Koordinator peserta sunat massal.
+                </p>
+            </div>
+
+            <!-- 16 -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:scale-105">
+                <div class="h-56 flex items-center justify-center bg-gray-100 rounded-lg mb-4 overflow-hidden">
+                    <img src="assets/onibuslaw.jpg" alt="Omnibus Law" class="max-h-full object-contain">
+                </div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-2">Sertifikat Omnibus Law</h3>
+                <p class="text-gray-700 mb-4">
+                    Sertifikat Webinar Omnibus Law.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+  <section id="activities" class="bg-gray-100 py-16">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Aktivitas Saya</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- CARD -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/Mengajar piano1.jpg" alt="Mengajar Musik Piano"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Mengajar Musik Piano</h3>
+                    <p class="text-gray-700 text-sm">
+                        Mengajar musik piano sebagai kegiatan sampingan selama masa studi hingga saat ini.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/Pratikum Pemograman.jpg" alt="Praktikum Pemrograman"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Praktikum Pemrograman</h3>
+                    <p class="text-gray-700 text-sm">
+                        Mengikuti kelas praktikum pemrograman untuk memperdalam pemahaman dan keahlian coding.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/kelas pemograman.jpg" alt="Kelas Pemrograman Web"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Kelas Pemrograman Web</h3>
+                    <p class="text-gray-700 text-sm">
+                        Aktif dalam pembelajaran pemrograman web untuk menguasai teknologi pengembangan modern.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/mengajar piano2.jpg" alt="Mengajar Piano"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Mengajar Piano Privat</h3>
+                    <p class="text-gray-700 text-sm">
+                        Memberikan les piano privat sebagai kegiatan yang produktif dan bermanfaat.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/driver.jpg" alt="Driver"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Driver Shopee Food</h3>
+                    <p class="text-gray-700 text-sm">
+                        Bekerja sebagai driver Shopee Food sebagai pengalaman kerja lapangan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/donor darah.jpg" alt="Donor Darah"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Donor Darah</h3>
+                    <p class="text-gray-700 text-sm">
+                        Melakukan donor darah secara rutin sebagai bentuk kepedulian sosial.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/inferensial.png" alt="MATLAB"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Analisis Data (MATLAB)</h3>
+                    <p class="text-gray-700 text-sm">
+                        Analisis faktor yang mempengaruhi kepuasan pelanggan dan pendapatan pada ritel modern.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/sidang akhir.jpg" alt="Sidang Akhir"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Sidang Akhir</h3>
+                    <p class="text-gray-700 text-sm">
+                        Menyelesaikan sidang akhir sebagai bagian dari proses akademik.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="assets/pelayanan.jpg" alt="Pelayanan"
+                        class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                </div>
+                <div class="p-5">
+                    <h3 class="text-lg font-semibold text-indigo-700 mb-2">Pelayanan Musik</h3>
+                    <p class="text-gray-700 text-sm">
+                        Melayani di gereja sebagai pemain musik dalam ibadah.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+    <section id="cv" class="bg-gray-100 section-padding">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Curriculum Vitae</h2>
+
+            <div class="cv-content max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-lg shadow-xl text-gray-800">
+
+                <div class="flex flex-col md:flex-row justify-between items-start mb-6 border-b border-gray-200 pb-4">
+                    <div class="mb-4 md:mb-0">
+                        <h1 class="text-3xl font-extrabold mb-1">DENNY AGUNG SITUMEANG</h1>
+                        <p class="text-sm">Jl Syair Beji, Kota Batu</p>
+                        <p class="text-sm">082244530607</p>
+                        <p class="text-sm">dennyagungsitumeang07@gmail.com</p>
+                    </div>
+                    <div class="text-sm text-right">
+                        <p>Tanggal Lahir: 04 April 2002</p>
+                        <p>Kewarganegaraan: Indonesia</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="cv-section-title">RIWAYAT PENDIDKAN</h2>
+                    <ul class="list-disc list-inside pl-4 text-sm space-y-1">
+                        <li>Magister Sistem Informasi, Universitas  Brawijaya (Sedang berjalan, Semetser 1)</li>
+                        <li>Sarjana Sistem Informasi, Universitas Ma Chung</li>
+                        <li>Program IPA, SMA Immanuel, Kota Batu</li>
+                        <li>SMP Solaiman, Batu</li>
+                        <li>SDN 08 Mura Sikabaluan</li>
+                    </ul>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="cv-section-title">PENGALAMAN KERJA</h2>
+                    <div class="pl-4 space-y-4">
+                        <div>
+                            <p class="cv-experience-title">Analisis Statistik Terapan (MATLAB)</p>
+                            <p class="cv-experience-subtitle">Proyek Universitas Brawijaya | 2026</p>
+                            <p class="text-sm mt-1">Melakukan pemodelan statistik dan simulasi menggunakan MATLAB.
+            Menganalisis distribusi data dan optimasi parameter untuk meningkatkan akurasi hasil analisis.</p>
+                        </div>
+                        <div>
+                            <p class="cv-experience-title">Visualisasi & Insight Data</p>
+                            <p class="cv-experience-subtitle">Proyek Universitas Brawijaya | 2026</p>
+                            <p class="text-sm mt-1">Melakukan pemodelan statistik dan simulasi menggunakan MATLAB.
+            Menganalisis distribusi data dan optimasi parameter untuk meningkatkan akurasi hasil analisis.</p>
+                        </div>
+                        <div>
+                            <p class="cv-experience-title">Analisis Data Penjualan</p>
+                            <p class="cv-experience-subtitle">Proyek Universitas Brawijaya | 2026</p>
+                            <p class="text-sm mt-1">Melakukan analisis data penjualan menggunakan data sekunder.
+            Menerapkan data cleaning, eksplorasi data, dan analisis statistika untuk mengidentifikasi pola dan tren pembelian.
+        </p></p>
+                        </div>
+                        <div>
+                            <p class="cv-experience-title">Analisis Proses Bisnis - Sistem Informasi</p>
+                            <p class="cv-experience-subtitle">Malang Autism Center | 2025</p>
+                            <p class="text-sm mt-1">Melakukan analisis proses bisnis (As-Is & To-Be) menggunakan BPMN untuk meningkatkan efisiensi alur kerja.
+            Mengidentifikasi bottleneck dan merancang solusi berbasis sistem informasi..</p>
+                        </div>
+                        <div>
+                            <p class="cv-experience-title">Analisis Kebutuhan Perangkat Lunak</p>
+                            <p class="cv-experience-subtitle">Malang Autism Center | 2025</p>
+                            <p class="text-sm mt-1"> Menyusun Software Requirement Specification (SRS) serta menganalisis kebutuhan fungsional dan non-fungsional.
+            Melakukan elisitasi kebutuhan untuk memastikan kesesuaian sistem dengan kebutuhan pengguna.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="page-break">
+    <h2 class="cv-section-title">AKTIVITAS DAN MINAT</h2>
+                    <div class="pl-4 space-y-3 text-sm">
+                        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr]">
+                            <p class="font-bold">Pelayanan </p>
+                            <p>: Aktif dalam kegiatan ibadah dan pelayanan gereja di GPDl Sejahtera Mojorejo Kajang dan Baksos</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr]">
+                            <p class="font-bold">Musik</p>
+                            <p>:Bermain piano, gitar, dan bass,</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr]">
+                            <p class="font-bold">Olahraga</p>
+                            <p>:Berenang, Futsal, Sepak Bola,Mancing,Survivel di Alam,</p>
+                        </div>
+                        
+                    </div>
+                    <hr class="my-4 border-t border-gray-300">
+                    <div class="pl-4 space-y-2 text-sm">
+                        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr]">
+                            <p class="font-bold">Bahasa</p>
+                            <p>: Indonesia (Fasih), Inggris (Menengah), Mandarin (Dasar)</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr]">
+                            <p class="font-bold">Keterampilan Komputer</p>
+                            <p>: Office, Bahasa Pemrograman, Pengembangan Perangkat Lunak, Manajemen Basis Data
+                                Analisis sistem, pengembangan sistem, desain Database, analisis data (MATLAB), analisis proses bisnis, Desain UI/UX
+                            </p>
+                            
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr]">
+                            <p class="font-bold">LAINNYA</p>
+                            </div>
+                        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr]">
+                            <p class="font-bold">Mengemudi</p>
+                            <p>: Sim C</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-[150px_1fr]">
+                            <p class="font-bold">Referensi</p>
+                            <p>: -</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="text-center mb-6">
+    <button onclick="downloadPDF()"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300">
+        Download CV (PDF)
+    </button>
+</div>
+
+   <section id="contact" class="bg-gray-800 text-white section-padding">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-4xl font-bold mb-4">Hubungi Saya</h2>
+        <p class="text-xl mb-8">
+            Saya terbuka untuk kolaborasi dan peluang kerja. Silakan hubungi saya melalui platform berikut:
+        </p>
+
+        <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+
+            <!-- Email -->
+            <a href="mailto:dennyagungsitumeang07@gmail.com"
+               class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+               Email
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/6282244530607" target="_blank" rel="noopener noreferrer"
+               class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+               WhatsApp
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/tumeang_denny" target="_blank" rel="noopener noreferrer"
+               class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+               Instagram
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://facebook.com/dennyagungsitumeang" target="_blank" rel="noopener noreferrer"
+               class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+               Facebook
+            </a>
+
+        </div>
+    </div>
+</section>
+
+    <footer class="bg-gray-900 text-gray-400 text-center py-6">
+        <p>&copy; 2025 Denny Agung Situmeang. Hak Cipta Dilindungi.</p>
+    </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+function downloadPDF() {
+    const element = document.querySelector(".cv-content");
+
+    if (!element) {
+        alert("CV tidak ditemukan!");
+        return;
+    }
+
+    // delay biar render Tailwind selesai
+    setTimeout(() => {
+        const opt = {
+            margin: 0,
+            filename: 'CV-Denny-Agung.pdf',
+            image: { type: 'jpeg', quality: 1 },
+            html2canvas: { 
+                scale: 3,
+                useCORS: true,
+                scrollY: 0
+            },
+            jsPDF: { 
+                unit: 'mm', 
+                format: 'a4', 
+                orientation: 'portrait' 
+            }
+        };
+
+        html2pdf().from(element).set(opt).save();
+    }, 800); // delay penting!
+}
+</script>
+</body>
+</html>
